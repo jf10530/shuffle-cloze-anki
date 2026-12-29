@@ -3,7 +3,7 @@
 This Anki add-on takes multiple clozes and shuffles them between reviews, encouraging you to rely on knowing the information rather than memorizing the individual card. Turn any list or sentence into a single card that randomly blanks out a chosen number of items each time you review it—instead of creating dozens of separate cloze cards, you can create one card that shuffles through several cloze deletions.
 
 ## Installation
-Install from **AnkiWeb** using add-on code `YOUR_ADDON_CODE`, or download `shuffle_cloze.ankiaddon` from the **Releases** page and open it in Anki.
+Install from **AnkiWeb** using add-on code 944296486, or download `shuffle_cloze.ankiaddon` from the **Releases** page and open it in Anki.
 
 ## How to Use
 1. Click **Add** and choose the auto-created **ShuffleCloze** note type (fields: `Front`, `Back`, `Count`).
