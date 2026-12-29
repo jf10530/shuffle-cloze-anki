@@ -1,0 +1,6 @@
+{
+  "button_label": "+Shuffle",
+  "shortcut": "Ctrl+Shift+L",
+  "note_type_name": "ShuffleCloze",
+  "default_count": 1
+}

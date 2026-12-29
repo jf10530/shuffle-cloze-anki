@@ -1,0 +1,23 @@
+<div id="rc-content-back">{{Front}}</div>
+
+{{#Back}}
+<hr id="answer">
+<div class="extra-notes">{{Back}}</div>
+{{/Back}}
+
+<script>
+(function() {
+  const container = document.getElementById("rc-content-back");
+  const rawHtml = container.innerHTML;
+  const regex = /\[\[L:(.*?)\]\]/gi;
+  const hiddenSet = new Set(JSON.parse(sessionStorage.getItem("shuffleClozeIdx") || "[]"));
+
+  let idx = 0;
+  container.innerHTML = rawHtml.replace(regex, (match, content) => {
+    const current = idx++;
+    return hiddenSet.has(current)
+      ? `<span class="cloze-revealed">${content}</span>`
+      : content;
+  });
+})();
+</script>

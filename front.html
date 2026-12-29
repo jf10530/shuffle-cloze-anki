@@ -1,0 +1,35 @@
+<div id="rc-content">{{Front}}</div>
+<div id="rc-count" style="display:none;">{{Count}}</div>
+
+<script>
+(function() {
+  const container = document.getElementById("rc-content");
+  const rawHtml = container.innerHTML;
+  const regex = /\[\[L:(.*?)\]\]/gi;
+
+  const matches = [...rawHtml.matchAll(regex)];
+  if (matches.length === 0) return;
+
+  let numToHide = parseInt(document.getElementById("rc-count").innerText.trim(), 10);
+  if (isNaN(numToHide) || numToHide < 1) numToHide = 1;
+  numToHide = Math.min(numToHide, matches.length);
+
+  const indices = Array.from({ length: matches.length }, (_, i) => i);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  const hidden = indices.slice(0, numToHide);
+  const hiddenSet = new Set(hidden);
+
+  sessionStorage.setItem("shuffleClozeIdx", JSON.stringify(hidden));
+
+  let idx = 0;
+  container.innerHTML = rawHtml.replace(regex, (match, content) => {
+    const current = idx++;
+    return hiddenSet.has(current)
+      ? `<span class="cloze-blank">[...]</span>`
+      : content;
+  });
+})();
+</script>
